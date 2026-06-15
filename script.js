@@ -94,12 +94,13 @@ function main() {
         const percElapsed = (msElapsedVal / durationMs) * 100;
         const percRemaining = (msRemainingVal / durationMs) * 100;
 
+        const TO_FIXED = 4
         // Aggiorna la UI
-        percentageElapsed.innerText = `${percElapsed.toFixed(1)}%`;
+        percentageElapsed.innerText = `${percElapsed.toFixed(TO_FIXED)}%`;
         timeElapsed.innerText = formatTime(msElapsedVal);
         elapsedContainer.style.background = `conic-gradient(#10b981 ${percElapsed}%, var(--border-color) ${percElapsed}%)`;
         
-        percentageRemaining.innerText = `${percRemaining.toFixed(1)}%`;
+        percentageRemaining.innerText = `${percRemaining.toFixed(TO_FIXED)}%`;
         timeRemaining.innerText = formatTime(msRemainingVal);
         remainingContainer.style.background = `conic-gradient(#3b82f6 ${percRemaining}%, var(--border-color) ${percRemaining}%)`;
     }
@@ -107,10 +108,66 @@ function main() {
     // Event listeners per aggiornamento immediato al cambio input
     refreshTimeInput.addEventListener('input', updatePercentage);
     durationInput.addEventListener('input', updatePercentage);
+    document.querySelector(".pip-btn").addEventListener("click", openPipWindow)
 
     // Polling al secondo per aggiornare il countdown in tempo reale
-    setInterval(updatePercentage, 1000);
+    setInterval(updatePercentage, 62);
 
     // Esecuzione immediata al caricamento della pagina
     updatePercentage();
 }
+
+async function openPipWindow() {
+  const widget = document.getElementById('dw');
+  let pipWindow;
+
+  if ('documentPictureInPicture' in window) {
+    pipWindow = await window.documentPictureInPicture.requestWindow({ width: 400, height: 300 });
+  } else {
+    // Fallback window.open
+    pipWindow = window.open("", "PiPFallback", "width=400,height=300,menubar=no,toolbar=no");
+  }
+
+  if (pipWindow) {
+    // 1. Copia gli stili
+    [...document.styleSheets].forEach((styleSheet) => {
+      try {
+        if (styleSheet.href) {
+          // Fogli di stile esterni (link)
+          const link = pipWindow.document.createElement('link');
+          link.rel = 'stylesheet';
+          link.href = styleSheet.href;
+          pipWindow.document.head.append(link);
+        } else {
+          // Stili interni (tag style)
+          const rules = [...styleSheet.cssRules].map((rule) => rule.cssText).join('');
+          const style = pipWindow.document.createElement('style');
+          style.textContent = rules;
+          pipWindow.document.head.append(style);
+        }
+      } catch (e) {
+        // Gestione per domini cross-origin che potrebbero bloccare l'accesso alle regole
+        if (styleSheet.href) {
+          const link = pipWindow.document.createElement('link');
+          link.rel = 'stylesheet';
+          link.href = styleSheet.href;
+          pipWindow.document.head.append(link);
+        }
+      }
+    });
+
+    // 2. Sposta il widget
+    pipWindow.document.body.innerHTML = ""
+    pipWindow.document.body.append(widget);
+
+    // 3. Gestisci la chiusura per riportare il widget a casa
+    const handleClose = () => {
+      document.body.append(widget);
+    };
+    
+    pipWindow.addEventListener('pagehide', handleClose); // Per PiP API
+    pipWindow.addEventListener('beforeunload', handleClose); // Per window.open
+  }
+}
+
+

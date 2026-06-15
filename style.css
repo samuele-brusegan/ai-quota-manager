@@ -122,7 +122,8 @@ input:focus {
     font-size: 1.25rem;
     font-weight: 600;
     margin-top: 8px;
-    font-family: monospace; /* Mantiene i numeri stabili durante il ticking */
+    font-family: monospace;
+    /* Mantiene i numeri stabili durante il ticking */
     color: var(--text-color);
 }
 
@@ -132,4 +133,23 @@ input:focus {
     letter-spacing: 0.05em;
     margin-top: 4px;
     color: var(--muted-color);
+}
+
+.btn.pip-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 30px;
+    height: 30px;
+
+    &>img {
+        filter: invert(1);
+        height: 100%;
+        width: 100%;
+    }
+}
+
+.btn.pip-btn:hover>img {
+    filter: drop-shadow(3px 5px 2px rgb(0 0 0 / 0.4)) invert(1);
+    transform: translate(-2px, -2px);
 }
