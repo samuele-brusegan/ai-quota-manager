@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quota Slot Monitor</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="inputs-grid">
+            <div>
+                <label for="refreshTime">Next Refresh</label>
+                <input type="time" id="refreshTime">
+            </div>
+            <div>
+                <label for="duration">Slot duration (hours)</label>
+                <input type="number" id="duration" value="5" min="1" max="24">
+            </div>
+        </div>
+
+        <div class="display-wrapper">
+            <div class="display-container elapsed-container" id="elapsedContainer">
+                <div class="display-inner">
+                    <div id="percentageElapsed" class="percentage elapsed-color">0.0%</div>
+                    <div id="timeElapsed" class="countdown">00:00:00</div>
+                    <div class="label-status">Tempo Passato</div>
+                </div>
+            </div>
+            <div class="display-container remaining-container" id="remainingContainer">
+                <div class="display-inner">
+                    <div id="percentageRemaining" class="percentage remaining-color">0.0%</div>
+                    <div id="timeRemaining" class="countdown">00:00:00</div>
+                    <div class="label-status">Tempo Mancante</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
